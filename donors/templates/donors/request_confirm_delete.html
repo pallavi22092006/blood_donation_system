@@ -1,0 +1,14 @@
+{% extends 'donors/base.html' %}
+{% block title %}Delete Blood Request{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:500px; margin:2rem auto; text-align:center;">
+    <h2 style="color:#c62828;">Delete Blood Request?</h2>
+    <p>Are you sure you want to delete the request for <strong>{{ object.patient_name }}</strong>? This cannot be undone.</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Yes, Delete</button>
+        <a href="{% url 'request-list' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

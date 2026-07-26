@@ -1,0 +1,25 @@
+{% extends 'donors/base.html' %}
+{% block title %}Home | Blood Donation System{% endblock %}
+
+{% block content %}
+<div class="hero" style="margin: -2rem -1.5rem 2rem -1.5rem; border-radius: 10px;">
+    <h1>Donate Blood, Save Lives</h1>
+    <p>Join our community of donors and help patients in need get blood when it matters most.</p>
+    {% if user.is_authenticated %}
+        <a href="{% url 'dashboard' %}" class="btn btn-secondary">Go to Dashboard</a>
+    {% else %}
+        <a href="{% url 'register' %}" class="btn btn-secondary">Get Started</a>
+    {% endif %}
+</div>
+
+<div class="grid grid-2">
+    <div class="card stat-card">
+        <div class="stat-number">{{ total_donors }}</div>
+        <div class="stat-label">Registered Donors</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-number">{{ total_requests }}</div>
+        <div class="stat-label">Pending Blood Requests</div>
+    </div>
+</div>
+{% endblock %}

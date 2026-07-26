@@ -1,0 +1,37 @@
+{% extends 'donors/base.html' %}
+{% block title %}{{ donor.full_name }} | Donor Details{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>{{ donor.full_name }}</h1>
+    <div>
+        <a href="{% url 'donor-edit' donor.pk %}" class="btn btn-secondary">Edit</a>
+        <a href="{% url 'donor-delete' donor.pk %}" class="btn btn-danger">Delete</a>
+    </div>
+</div>
+
+<div class="card">
+    <table>
+        <tr><th>Blood Group</th><td>{{ donor.blood_group }}</td></tr>
+        <tr><th>Age</th><td>{{ donor.age }}</td></tr>
+        <tr><th>Gender</th><td>{{ donor.get_gender_display }}</td></tr>
+        <tr><th>Phone</th><td>{{ donor.phone_number }}</td></tr>
+        <tr><th>Email</th><td>{{ donor.email|default:"—" }}</td></tr>
+        <tr><th>Address</th><td>{{ donor.address }}</td></tr>
+        <tr><th>City</th><td>{{ donor.city }}</td></tr>
+        <tr><th>Last Donation</th><td>{{ donor.last_donation_date|default:"Never" }}</td></tr>
+        <tr><th>Status</th>
+            <td>
+                {% if donor.is_available %}
+                    <span class="badge badge-available">Available</span>
+                {% else %}
+                    <span class="badge badge-unavailable">Unavailable</span>
+                {% endif %}
+            </td>
+        </tr>
+        <tr><th>Added By</th><td>{{ donor.created_by }}</td></tr>
+    </table>
+</div>
+
+<p style="margin-top:1rem;"><a href="{% url 'donor-list' %}">&larr; Back to Donors</a></p>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'donors/base.html' %}
+{% block title %}{{ blood_request.patient_name }} | Request Details{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>{{ blood_request.patient_name }}</h1>
+    <div>
+        <a href="{% url 'request-edit' blood_request.pk %}" class="btn btn-secondary">Edit</a>
+        <a href="{% url 'request-delete' blood_request.pk %}" class="btn btn-danger">Delete</a>
+    </div>
+</div>
+
+<div class="card">
+    <table>
+        <tr><th>Blood Group</th><td>{{ blood_request.blood_group }}</td></tr>
+        <tr><th>Units Needed</th><td>{{ blood_request.units_needed }}</td></tr>
+        <tr><th>Hospital</th><td>{{ blood_request.hospital_name }}</td></tr>
+        <tr><th>Contact Number</th><td>{{ blood_request.contact_number }}</td></tr>
+        <tr><th>Status</th><td><span class="badge badge-{{ blood_request.status|lower }}">{{ blood_request.get_status_display }}</span></td></tr>
+        <tr><th>Required By</th><td>{{ blood_request.required_by_date|default:"—" }}</td></tr>
+        <tr><th>Notes</th><td>{{ blood_request.notes|default:"—" }}</td></tr>
+        <tr><th>Requested By</th><td>{{ blood_request.requested_by }}</td></tr>
+    </table>
+</div>
+
+<p style="margin-top:1rem;"><a href="{% url 'request-list' %}">&larr; Back to Requests</a></p>
+{% endblock %}

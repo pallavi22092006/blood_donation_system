@@ -1,0 +1,24 @@
+{% extends 'donors/base.html' %}
+{% block title %}Login | Blood Donation System{% endblock %}
+
+{% block content %}
+<div class="card auth-box">
+    <h2>Login</h2>
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% for error in field.errors %}
+                    <div style="color:#c62828; font-size:0.85rem; margin-top:0.2rem;">{{ error }}</div>
+                {% endfor %}
+            </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary" style="width:100%;">Login</button>
+    </form>
+    <p style="text-align:center; margin-top:1rem;">
+        Don't have an account? <a href="{% url 'register' %}" style="color:#b71c1c; font-weight:600;">Register</a>
+    </p>
+</div>
+{% endblock %}

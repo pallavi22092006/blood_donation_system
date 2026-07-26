@@ -1,0 +1,93 @@
+{% extends 'donors/base.html' %}
+{% block title %}Dashboard | Blood Donation System{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Welcome, {{ user.first_name|default:user.username }} 👋</h1>
+</div>
+
+<div class="grid grid-4">
+    <div class="card stat-card">
+        <div class="stat-number">{{ total_donors }}</div>
+        <div class="stat-label">Total Donors</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-number">{{ available_donors }}</div>
+        <div class="stat-label">Available Donors</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-number">{{ pending_requests }}</div>
+        <div class="stat-label">Pending Requests</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-number">{{ fulfilled_requests }}</div>
+        <div class="stat-label">Fulfilled Requests</div>
+    </div>
+</div>
+
+<div class="grid grid-2" style="margin-top:1.5rem;">
+    <div class="card">
+        <h3 style="margin-top:0; color:#7f0000;">Donors by Blood Group</h3>
+        <table>
+            <thead><tr><th>Group</th><th>Total</th></tr></thead>
+            <tbody>
+                {% for row in blood_group_summary %}
+                <tr><td>{{ row.label }}</td><td>{{ row.total }}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card">
+        <h3 style="margin-top:0; color:#7f0000;">Quick Actions</h3>
+        <div style="display:flex; flex-direction:column; gap:0.7rem;">
+            <a href="{% url 'donor-add' %}" class="btn btn-primary">+ Add New Donor</a>
+            <a href="{% url 'request-add' %}" class="btn btn-secondary">+ New Blood Request</a>
+            <a href="{% url 'donor-list' %}" class="btn btn-secondary">View All Donors</a>
+            <a href="{% url 'request-list' %}" class="btn btn-secondary">View All Requests</a>
+        </div>
+    </div>
+</div>
+
+<div class="grid grid-2" style="margin-top:1.5rem;">
+    <div class="card">
+        <h3 style="margin-top:0; color:#7f0000;">Recent Donors</h3>
+        {% if recent_donors %}
+        <table>
+            <thead><tr><th>Name</th><th>Group</th><th>City</th></tr></thead>
+            <tbody>
+                {% for d in recent_donors %}
+                <tr>
+                    <td><a href="{% url 'donor-detail' d.pk %}">{{ d.full_name }}</a></td>
+                    <td>{{ d.blood_group }}</td>
+                    <td>{{ d.city }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="empty-state">No donors yet.</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h3 style="margin-top:0; color:#7f0000;">Recent Blood Requests</h3>
+        {% if recent_requests %}
+        <table>
+            <thead><tr><th>Patient</th><th>Group</th><th>Status</th></tr></thead>
+            <tbody>
+                {% for r in recent_requests %}
+                <tr>
+                    <td><a href="{% url 'request-detail' r.pk %}">{{ r.patient_name }}</a></td>
+                    <td>{{ r.blood_group }}</td>
+                    <td><span class="badge badge-{{ r.status|lower }}">{{ r.get_status_display }}</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="empty-state">No blood requests yet.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
